@@ -6,26 +6,67 @@ namespace Streams
     {
         public static string ReadAllStreamContent(StreamReader streamReader)
         {
-            // TODO #4-1. Implement the method by reading all content as a string.
-            throw new NotImplementedException();
+            _ = streamReader ?? throw new ArgumentNullException(nameof(streamReader));
+            return streamReader.ReadToEnd();
         }
 
         public static string[] ReadLineByLine(StreamReader streamReader)
         {
-            // TODO #4-2. Implement the method by reading lines of characters as a string array.
-            throw new NotImplementedException();
+            _ = streamReader ?? throw new ArgumentNullException(nameof(streamReader));
+            List<string> lines = new List<string>();
+            string? line;
+            while ((line = streamReader.ReadLine()) != null)
+            {
+                lines.Add(line);
+            }
+
+            return lines.ToArray();
         }
 
         public static StringBuilder ReadOnlyLettersAndNumbers(StreamReader streamReader)
         {
-            // TODO #4-3. Implement the method by reading only letters and numbers, and write the characters to a StringBuilder.
-            throw new NotImplementedException();
+            _ = streamReader ?? throw new ArgumentNullException(nameof(streamReader));
+            StringBuilder str = new StringBuilder();
+            while (true)
+            {
+                int character = streamReader.Peek();
+                if (character == -1 || !char.IsLetterOrDigit(Convert.ToChar(character)))
+                {
+                    break;
+                }
+
+                _ = str.Append(Convert.ToChar(character));
+                _ = streamReader.Read();
+            }
+
+            return str;
         }
 
         public static char[][] ReadAsCharArrays(StreamReader streamReader, int arraySize)
         {
-            // TODO #4-4. Implement the method by returning an underlying string that sliced into jagged array of characters according to arraySize.
-            throw new NotImplementedException();
+            _ = streamReader ?? throw new ArgumentNullException(nameof(streamReader));
+            char[] array = new char[arraySize];
+            List<char[]> chars = new List<char[]>();
+            int num;
+            do
+            {
+                num = streamReader.Read(array, 0, arraySize);
+                if (num == 0)
+                {
+                    break;
+                }
+
+                if (num != arraySize)
+                {
+                    Array.Resize(ref array, num);
+                    num = 0;
+                }
+
+                chars.Add(array.ToArray());
+            }
+            while (num != 0);
+
+            return chars.ToArray();
         }
     }
 }

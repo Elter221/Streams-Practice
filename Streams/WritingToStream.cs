@@ -6,32 +6,94 @@ namespace Streams
     {
         public static void ReadAndWriteIntegers(StreamReader streamReader, StreamWriter outputWriter)
         {
-            // TODO #5-1. Implement the method by reading an integer from the StreamReader and writing it to the outputStream with StreamWriter.Write() method.
-            throw new NotImplementedException();
+            _ = streamReader ?? throw new ArgumentNullException(nameof(streamReader));
+            _ = outputWriter ?? throw new ArgumentNullException(nameof(outputWriter));
+
+            while (true)
+            {
+                int read = streamReader.Read();
+                if (read == -1)
+                {
+                    break;
+                }
+
+                outputWriter.Write(read);
+            }
         }
 
         public static void ReadAndWriteChars(StreamReader streamReader, StreamWriter outputWriter)
         {
-            // TODO #5-2. Implement the method by reading a character from the StreamReader and writing it to the outputStream with StreamWriter.Write() method.
-            throw new NotImplementedException();
+            _ = streamReader ?? throw new ArgumentNullException(nameof(streamReader));
+            _ = outputWriter ?? throw new ArgumentNullException(nameof(outputWriter));
+
+            while (true)
+            {
+                int read = streamReader.Read();
+                if (read == -1)
+                {
+                    break;
+                }
+
+                outputWriter.Write(Convert.ToChar(read));
+                outputWriter.Flush();
+            }
         }
 
         public static void TransformBytesToHex(StreamReader contentReader, StreamWriter outputWriter)
         {
-            // TODO #5-3. Implement the method by reading an integer from the StreamReader and writing it as a hex string to the outputStream with StreamWriter.Write() method that writes a formatted string. Use StreamReader.Peek method for checking whether there are more characters in the underlying string.
-            throw new NotImplementedException();
+            _ = contentReader ?? throw new ArgumentNullException(nameof(contentReader));
+            _ = outputWriter ?? throw new ArgumentNullException(nameof(outputWriter));
+
+            while (true)
+            {
+                int read = contentReader.Read();
+                if (read == -1)
+                {
+                    break;
+                }
+
+                outputWriter.Write("{0:X2}", read);
+            }
         }
 
         public static void WriteLinesWithNumbers(StreamReader contentReader, StreamWriter outputWriter)
         {
-            // TODO #5-4. Implement the method by reading a line from the StreamReader and writing it with line numbers to the outputWriter with StreamWriter.Write() method that writes a formatted string.
-            throw new NotImplementedException();
+            _ = contentReader ?? throw new ArgumentNullException(nameof(contentReader));
+            _ = outputWriter ?? throw new ArgumentNullException(nameof(outputWriter));
+            int count = 0;
+            while (true)
+            {
+                string? read = contentReader.ReadLine();
+                if (read is null)
+                {
+                    break;
+                }
+
+                count++;
+                outputWriter.WriteLine($"{count:D3} {read}");
+                outputWriter.Flush();
+            }
         }
 
         public static void RemoveWordsFromContentAndWrite(StreamReader contentReader, StreamReader wordsReader, StreamWriter outputWriter)
         {
-            // TODO #5-5. Implement the method by reading the content and words, removing words from the content, and writing the updated content to the outputWriter. Use StreamReader.Peek method for checking whether there are more characters in the underlying string.
-            throw new NotImplementedException();
+            _ = contentReader ?? throw new ArgumentNullException(nameof(contentReader));
+            _ = outputWriter ?? throw new ArgumentNullException(nameof(outputWriter));
+            _ = wordsReader ?? throw new ArgumentNullException(nameof(wordsReader));
+            StringBuilder content = new StringBuilder();
+            _ = content.Append(contentReader.ReadToEnd());
+            while (true)
+            {
+                string? word = wordsReader.ReadLine();
+                if (word is null)
+                {
+                    break;
+                }
+
+                _ = content.Replace(word, string.Empty);
+            }
+
+            outputWriter.Write(content.ToString());
         }
     }
 }
