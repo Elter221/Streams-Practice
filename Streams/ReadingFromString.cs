@@ -11,8 +11,7 @@ namespace Streams
         public static string ReadCurrentLine(StringReader stringReader)
         {
             _ = stringReader ?? throw new ArgumentNullException(nameof(stringReader));
-            string? a = stringReader.ReadToEnd();
-            return a;
+            return stringReader.ReadLine();
         }
 
         public static bool ReadNextCharacter(StringReader stringReader, out char currentChar)

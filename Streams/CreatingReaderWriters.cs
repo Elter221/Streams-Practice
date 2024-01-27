@@ -19,7 +19,6 @@ namespace Streams
 
         public static StringWriter CreateStringWriterThatWritesToStringBuilder(StringBuilder stringBuilder)
         {
-
             return new StringWriter(stringBuilder);
         }
 
